@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprends Excel avec Nadir</title>
+<meta name="claude:search" content="Site de cours pour apprendre Excel en français : 30 leçons en 6 modules, des exercices de formules corrigés tout de suite dans une vraie petite feuille de calcul, 6 examens, un pense-bête des formules avec recherche et un atelier libre. Tons verts, style tableur, progression enregistrée.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a13);--bg2:light-dark(#eef6f0,#13271c);--ink:light-dark(#12251a,#eaf5ee);--mute:light-dark(#4d6355,#a3bbad);--line:light-dark(#c9dbcf,#2b4637);--g:light-dark(#0e6b3d,#1b7f4c);--gt:light-dark(#0e6b3d,#6fdca0);--y:#ffd23f;--bad:light-dark(#b3261e,#ff9d92);--badb:light-dark(#fdecea,#3a1b18);--okb:light-dark(#dff5e6,#16402a);--c0:#2f6fed;--c1:#d9480f;--c2:#8b3fd1;--c3:#0b8a8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+a{color:var(--gt)}p{margin:0 0 14px}
+code,pre,.mono{font-family:"Red Hat Mono",ui-monospace,monospace}
+code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.92em;overflow-wrap:anywhere}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}.read{max-width:780px}
+.band{padding-block:clamp(24px,4vw,52px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:14px;color:var(--mute)}
+.btn{font:700 16px "Red Hat Text",system-ui;border:1px solid transparent;border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--g);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.s{background:transparent;color:var(--ink);border-color:var(--line);font-weight:500}
+.btn.y{background:var(--y);color:#1d2a10}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:#0b5530;color:#fff}
+header .w{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;min-height:58px;padding-block:6px}
+header a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:500;font-size:15px}
+header .logo{font:800 19px "Red Hat Display",system-ui;margin-right:auto}
+@media(max-width:520px){header .w{gap:12px;flex-wrap:nowrap}header .logo{font-size:15px;line-height:1.15}header a{flex:none}header .logo{flex:1 1 0}header a{font-size:14px}header .lg{display:none}}
+header a.on{box-shadow:inset 0 -3px var(--y)}
+</style>
+<header><div class="w"><a class="logo" href="#accueil">Apprends Excel avec Nadir</a><a href="#pense-bete" data-n="pense-bete">Pense-bête</a><a href="#atelier" data-n="atelier">Atelier<span class="lg">&nbsp;libre</span></a></div></header>
+<style>
+/* accueil */
+.hero{background:var(--g);color:#fff}
+.hero .w{display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:minmax(0,1fr)}
+.hero p{color:#e2f5e9;margin:14px 0 20px;max-width:46ch}
+.map{background:var(--bg);color:var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 12px 34px #0005}
+.fx{display:flex;border-bottom:1px solid var(--line);font-size:15px}
+.fx b{padding:9px 12px;border-right:1px solid var(--line);color:var(--mute);font-weight:500}
+.fx span{padding:9px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr{display:grid;grid-template-columns:30px minmax(0,1.7fr) repeat(6,minmax(0,1fr))}
+.gr>*{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:44px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.gr .h{background:var(--bg2);color:var(--mute);min-height:28px;font-size:13px}
+.gr .nm{justify-content:flex-start;padding:4px 8px;font-weight:700;font-size:14px;line-height:1.2}
+.gr a{text-decoration:none;color:var(--ink)}
+.gr a.ok{background:var(--okb);color:var(--gt);font-weight:700}
+.gr a.now{outline:3px solid var(--gt);outline-offset:-3px;background:var(--y);color:#1d2a10;font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:8px 40px}.stats b{font:800 34px/1.1 "Red Hat Display",system-ui;display:block}
+.mods{display:grid;gap:34px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:24px}
+.mods ol{list-style:none;margin:10px 0 0;padding:0;border-top:2px solid var(--g)}
+.mods li a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:6px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.mods li a:hover{background:var(--bg2)}.mods li span{font-size:14px;color:var(--mute);white-space:nowrap}.mods li .ok{color:var(--gt);font-weight:700}
+@media(min-width:900px){.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center}}
+@media(max-width:520px){.gr{grid-template-columns:24px minmax(0,2.3fr) repeat(6,minmax(0,1fr))}.gr .nm{font-size:13px;padding:4px 6px}}
+/* leçon */
+.les h1{margin:8px 0 10px}.les h3{margin:30px 0 10px}
+.les ul,.les ol.pas{margin:0 0 18px;padding-left:24px}.les li{margin:5px 0}.les ol.pas li{padding-left:4px;margin:9px 0}
+.tip{background:var(--bg2);border-radius:10px;padding:13px 16px;margin:16px 0}.tip b:first-child{color:var(--gt)}
+.exo{border-top:2px solid var(--g);padding-top:16px;margin:34px 0}
+.exo .num{display:flex;justify-content:space-between;font-weight:700}.exo .st{color:var(--gt)}.exo .q{margin:4px 0 12px}
+.xl{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:12px 0 18px;background:var(--bg)}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr);border-bottom:1px solid var(--line)}
+.bar .nb{padding:11px 10px;border-right:1px solid var(--line);font-size:14px;color:var(--mute);min-width:44px;text-align:center}
+.bar textarea{border:0;background:transparent;color:var(--ink);font:500 16px/1.45 "Red Hat Mono",ui-monospace,monospace;padding:10px 12px;resize:none;width:100%;display:block;overflow:hidden;overflow-wrap:anywhere;min-height:44px}
+.bar textarea:focus{outline:2px solid var(--gt);outline-offset:-2px}
+.sig{font-size:14px;padding:7px 12px;border-bottom:1px solid var(--line);background:var(--bg2);min-height:36px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sig button{font:500 14px "Red Hat Mono",monospace;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 9px;min-height:34px;cursor:pointer}.sig b{color:var(--gt)}
+.scroll{overflow-x:auto}.xl table{border-collapse:collapse;min-width:100%;font-size:14.5px}
+.xl th{background:var(--bg2);color:var(--mute);font-weight:500;font-size:13px;padding:3px 8px;border:1px solid var(--line);text-align:center}
+.xl td{border:1px solid var(--line);padding:6px 9px;white-space:nowrap;height:34px;min-width:46px;cursor:cell;-webkit-user-select:none;user-select:none}
+.xl td.n{text-align:right;font-variant-numeric:tabular-nums}.xl td.t1{font-weight:700}
+.xl td.cib{background:light-dark(#fff6d1,#3b3512)}.xl td.pr{box-shadow:inset 0 0 0 2px var(--gt)}.xl td.res{background:var(--okb)}.xl td.er{color:var(--bad);font-weight:700}
+.xl td.r0{box-shadow:inset 0 0 0 2px var(--c0)}.xl td.r1{box-shadow:inset 0 0 0 2px var(--c1)}.xl td.r2{box-shadow:inset 0 0 0 2px var(--c2)}.xl td.r3{box-shadow:inset 0 0 0 2px var(--c3)}
+.keys{display:flex;gap:5px;padding:7px 8px;border-top:1px solid var(--line);overflow-x:auto}
+.keys button{flex:1 0 38px;min-height:42px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;font:500 17px "Red Hat Mono",monospace;cursor:pointer;padding:0}
+.act{display:flex;gap:8px;flex-wrap:wrap;padding:8px;border-top:1px solid var(--line)}.act .s{font-size:15px;padding:8px 12px}
+.msg{padding:12px 14px;border-top:1px solid var(--line)}.msg:empty{display:none}.msg.ok{background:var(--okb)}.msg.ko{background:var(--badb);color:var(--bad)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin:8px 0;font:16px "Red Hat Text",system-ui;cursor:pointer;min-height:44px}
+.opt.sel{border-color:var(--gt);box-shadow:inset 0 0 0 1px var(--gt);background:var(--bg2)}.opt.right{background:var(--okb);border-color:var(--gt)}.opt.wrong{background:var(--badb);border-color:var(--bad)}
+.fin{background:var(--bg2);border-radius:12px;padding:22px;margin:36px 0;display:grid;gap:12px;justify-items:start}.fin.ok{background:var(--g);color:#fff}.fin p{margin:0}
+.score{font:800 clamp(44px,9vw,72px)/1 "Red Hat Display",system-ui}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0}
+pre{background:var(--bg2);border-radius:10px;padding:14px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0 0 10px}
+.mem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mem .mono{font-weight:500;font-size:15px;overflow-wrap:anywhere}.mem .btn{font-size:14px;padding:6px 12px}
+input.ch{width:100%;font:16px "Red Hat Text",system-ui;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px}
+</style>
+<main id="app"></main>
+<footer><div class="w note"><span id="sync">Ta progression est gardée sur cet appareil.</span><br>Les formules sont calculées par un petit tableur écrit pour ce site, sur le modèle d'Excel en français. Les données des tableaux sont des exemples.</div></footer>
+<script src="moteur.js"></script>
+<script src="cours1.js"></script>
+<script src="cours2.js"></script>
+<script>
+{
+const X = Excel, C = COURS, $ = s => document.querySelector(s), app = $("#app"), NL = 5, KEY = "excel-nadir";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const md = s => String(s).split(/(\[\[[\s\S]+?\]\](?!\]))/).map(p => p.startsWith("[[") && p.endsWith("]]") ? "<code>" + esc(p.slice(2, -2)) + "</code>" : esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")).join("");
+const el = (h) => { const d = document.createElement("div"); d.innerHTML = h; return d.firstElementChild; };
+const jour = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const lsG = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+/* ---------- progression ---------- */
+let P = { done: {}, exo: {}, exams: {}, actifs: [] };
+function fusion(o) { if (!o) return; Object.assign(P.done, o.done); Object.assign(P.exo, o.exo); for (const k in o.exams || {}) if (!P.exams[k] || o.exams[k].score > P.exams[k].score) P.exams[k] = o.exams[k]; P.actifs = [...new Set([...P.actifs, ...(o.actifs || [])])].sort(); }
+try { fusion(JSON.parse(lsG(KEY) || "null")); } catch (e) {}
+let ref = null, tm, envoi = false, encore = false;
+function garde() { if (!P.actifs.includes(jour())) P.actifs.push(jour()); lsS(KEY, JSON.stringify(P)); clearTimeout(tm); tm = setTimeout(pousse, 900); }
+async function pousse() {
+  if (!ref) return; if (envoi) { encore = true; return; } envoi = true;
+  try { await ref.set(JSON.parse(JSON.stringify(P))); $("#sync").textContent = "Ta progression est enregistrée dans ton compte : tu la retrouves sur tous tes appareils."; } catch (e) { $("#sync").textContent = "Ta progression est gardée sur cet appareil (la sauvegarde en ligne n'a pas marché)."; }
+  envoi = false; if (encore) { encore = false; pousse(); }
+}
+(async () => {
+  if (!window.claude || !claude.use) return;
+  try {
+    const [db, u] = await Promise.all([claude.use("db"), claude.use("user")]), id = u && await u.id(); if (!db || !id) return;
+    const r = db.doc("data/users/" + id + "/progression"), s = await r.get();
+    if (!s.exists && s.metadata && s.metadata.fromCache) return;
+    const avant = JSON.stringify(P); if (s.exists) fusion(s.data()); lsS(KEY, JSON.stringify(P)); ref = r;
+    $("#sync").textContent = "Ta progression est enregistrée dans ton compte : tu la retrouves sur tous tes appareils.";
+    if (JSON.stringify(P) !== avant && /^#?(accueil)?$/.test(location.hash)) route(); if (Object.keys(P.exo).length) pousse();
+  } catch (e) {}
+})();
+function serie() { const s = new Set(P.actifs), d = new Date(); let n = 0; if (!s.has(jour(d))) d.setDate(d.getDate() - 1); while (s.has(jour(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
+const exOk = m => P.exams[m] && P.exams[m].ok;
+function prochain() { for (let m = 1; m <= C.length; m++) { if (exOk(m)) continue; for (let l = 1; l <= NL; l++) if (!P.done[m + "-" + l]) return [m, l]; return [m, 6]; } return null; }
+const lien = (m, l) => l > NL ? "#examen-" + m : "#cours-" + m + "-" + l, nomDe = (m, l) => l > NL ? "Examen : " + C[m - 1].titre : C[m - 1].lecons[l - 1].titre;
+/* ---------- copier ---------- */
+async function copier(txt, b) { const t0 = b.textContent; let ok = true; try { await navigator.clipboard.writeText(txt); } catch (e) { const a = document.createElement("textarea"); a.value = txt; document.body.append(a); a.select(); try { ok = document.execCommand("copy"); } catch (x) { ok = false; } a.remove(); } b.textContent = ok ? "Copié ✓" : "Copie impossible"; setTimeout(() => b.textContent = t0, 1600); }
+const tsv = (t, cache) => t.map((r, l) => r.map((c, k) => cache && cache.has((k + 1) + "," + (l + 1)) ? "" : String(c).replace(/^'/, "").replace(/·/g, " ")).join("\t")).join("\n");
+/* ---------- la feuille ---------- */
+const RX = /(?<![\w.À-ÿ])\$?([A-Za-z]{1,2})\$?([1-9]\d{0,3})(?::\$?([A-Za-z]{1,2})\$?([1-9]\d{0,3}))?(?![\w.(])|(?<![\w.À-ÿ:])\$?([A-Za-z]{1,2}):\$?([A-Za-z]{1,2})(?![\w.(])/g;
+function zones(f, H) { const o = []; f.split(/("(?:[^"]|"")*"?)/).forEach((p, i) => { if (i % 2) return; for (const m of p.matchAll(RX)) { const u = s => X.colN(s.toUpperCase()); let z = m[5] ? [u(m[5]), 1, u(m[6]), H] : [u(m[1]), +m[2], u(m[3] || m[1]), +(m[4] || m[2])]; o.push([Math.min(z[0], z[2]), Math.min(z[1], z[3]), Math.max(z[0], z[2]), Math.max(z[1], z[3])]); } }); return o; }
+/* o : {t, cible, f, fmt, id, ex, demo, libre, examen, onOk} */
+function feuille(o) {
+  const box = el(`<div class="xl"><div class="bar"><span class="nb mono"></span><textarea rows="1" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="Barre de formule" placeholder="="></textarea></div><div class="sig"></div><div class="scroll"></div><div class="keys"></div><div class="act"></div><div class="msg" role="status"></div></div>`);
+  const ta = box.querySelector("textarea"), nb = box.querySelector(".nb"), sig = box.querySelector(".sig"), sc = box.querySelector(".scroll"), msg = box.querySelector(".msg");
+  let t = X.copie(o.t), sel = o.libre ? "A1" : o.cible.split(":")[0], res = null, clic = null, tire = null, saisie = false;
+  const Z = o.libre ? [] : X.cibles(o), cache = new Set(Z.map(z => z[0] + "," + z[1]));
+  const dates = new Set(); t.flat().forEach(c => { if (X.fmtDe(c) === "d") dates.add(X.lire(c)); });
+  const fmtV = v => typeof v === "number" && dates.has(v) ? "d" : "";
+  nb.textContent = sel;
+  if (!o.libre) ta.value = (o.id && lsG(KEY + "-f-" + o.id)) || o.f || "=";
+  const adj = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
+  function dessine() {
+    const M = new Map(), put = (c, l, h, k) => M.set(c + "," + l, [h, k]);
+    let nc = Math.max(...t.map(r => r.length), 2), nl = t.length;
+    const f = new X.Feuille(t);
+    t.forEach((r, i) => r.forEach((c, j) => { if (cache.has((j + 1) + "," + (i + 1)) || c === "" || c === undefined) return; let v; try { v = f.cell(j + 1, i + 1); } catch (e) { v = new X.Err("#REF!"); } const fo = String(c)[0] === "=", fm = fo ? fmtV(v) || (o.libre && /DATE|JOUR|FIN\.MOIS|MOIS\.DEC/.test(String(c).toUpperCase()) && !/TEXTE|NB\.|JOURSEM|=JOUR\(/.test(String(c).toUpperCase()) && v > 20000 ? "d" : "") : X.fmtDe(c); put(j + 1, i + 1, X.montre(v, fm), (typeof v === "number" ? "n" : "") + (i === 0 && !o.libre ? " t1" : "") + (X.isE(v) ? " er" : "")); }));
+    if (o.libre) for (const [k, a] of f.multi) { const [c, l] = k.split(",").map(Number); a.forEach((r, i) => r.forEach((v, j) => { if ((i || j) && !M.has((c + j) + "," + (l + i))) { put(c + j, l + i, X.montre(v, fmtV(v)), typeof v === "number" ? "n" : ""); nc = Math.max(nc, c + j); nl = Math.max(nl, l + i); } })); }
+    if (res) Z.forEach(([c, l], i) => { const a = res[i], T = X.isA(a) ? a : [[a]]; T.forEach((r, y) => r.forEach((v, x) => { put(c + x, l + y, X.montre(v, o.fmt && !X.isA(a) ? o.fmt : fmtV(v)), "res " + (typeof v === "number" ? "n" : "") + (X.isE(v) ? " er" : "")); nc = Math.max(nc, c + x); nl = Math.max(nl, l + y); })); });
+    const R = new Map(); if (ta.value[0] === "=" && (!o.libre || saisie)) zones(ta.value, t.length).forEach(([a, b, c, d], i) => { for (let y = b; y <= Math.min(d, nl); y++) for (let x = a; x <= Math.min(c, nc); x++) if (!R.has(x + "," + y)) R.set(x + "," + y, "r" + i % 4); });
+    let h = "<table><tr><th></th>"; for (let c = 1; c <= nc; c++) h += "<th>" + X.colL(c) + "</th>"; h += "</tr>";
+    for (let l = 1; l <= nl; l++) { h += "<tr><th>" + l + "</th>"; for (let c = 1; c <= nc; c++) { const k = c + "," + l, m = M.get(k) || ["", ""], a = X.colL(c) + l; h += `<td data-a="${a}" class="${m[1]}${cache.has(k) ? " cib" : ""}${a === sel ? " pr" : ""} ${R.get(k) || ""}">${esc(m[0])}</td>`; } h += "</tr>"; }
+    const x = sc.scrollLeft; sc.innerHTML = h + "</table>"; sc.scrollLeft = x;
+  }
+  /* aide pendant la saisie */
+  function aide() {
+    const av = ta.value.slice(0, ta.selectionStart), hors = av.replace(/"(?:[^"]|"")*"?/g, m => "_".repeat(m.length)), m = hors.match(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ.]*$/);
+    if (ta.value[0] === "=" && m && m[0].length > 1) { const k = m[0].toUpperCase(), L = Object.keys(X.AIDEF).filter(n => n.startsWith(k)).sort((a, b) => a.length - b.length).slice(0, 5); if (L.length) { sig.innerHTML = L.map(n => `<button type="button" data-f="${n}">${n}</button>`).join(""); return; } }
+    const pile = []; for (const x of hors.matchAll(/([A-Za-zÀ-ÿ.]*)\(|;|\)/g)) { if (x[0] === ")") pile.pop(); else if (x[0] === ";") { if (pile.length) pile[pile.length - 1][1]++; } else pile.push([x[1].toUpperCase(), 0]); }
+    const f = pile.reverse().find(p => X.AIDEF[p[0]]);
+    if (f) { const A = X.AIDEF[f[0]].split(" ; "), i = Math.min(f[1], A.length - 1); sig.innerHTML = '<span class="mono">' + f[0] + "( " + A.map((a, k) => k === i ? "<b>" + esc(a) + "</b>" : esc(a)).join(" ; ") + " )</span>"; }
+    else sig.innerHTML = '<span class="note">' + (o.libre ? "Touche une cellule, écris, puis Entrée." : "Écris ta formule. Touche une cellule du tableau pour ajouter son adresse.") + "</span>";
+  }
+  function change(tape) { if (tape) clic = null; saisie = true; if (o.id) lsS(KEY + "-f-" + o.id, ta.value); if (res) { res = null; msg.textContent = ""; msg.className = "msg"; } adj(); aide(); dessine(); }
+  function insere(x, recule) { const a = ta.selectionStart, b = ta.selectionEnd; ta.setRangeText(x, a, b, "end"); if (recule) ta.setSelectionRange(ta.selectionStart - recule, ta.selectionStart - recule); }
+  ta.addEventListener("input", () => change(true)); ta.addEventListener("click", () => { clic = null; aide(); }); ta.addEventListener("keyup", e => { if (/^Arrow|Home|End/.test(e.key)) { clic = null; aide(); } });
+  ta.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); go(); }
+    if (e.key === "F4") { e.preventDefault(); dollar(); }
+    if (e.key === "Tab" && !e.shiftKey) { const b = sig.querySelector("button"); if (b) { e.preventDefault(); b.click(); } }
+  });
+  sig.addEventListener("pointerdown", e => e.preventDefault());
+  sig.addEventListener("click", e => { const f = e.target.dataset.f; if (!f) return; const p = ta.selectionStart, d = ta.value.slice(0, p).match(/[A-Za-zÀ-ÿ.]*$/)[0].length; ta.setSelectionRange(p - d, p); insere(f + (ta.value[p] === "(" ? "" : "(")); ta.focus(); change(true); });
+  function dollar() {
+    const p = ta.selectionStart; let m; const r = /\$?[A-Za-z]{1,2}\$?[1-9]\d{0,3}(?![\w.(])/g;
+    while ((m = r.exec(ta.value))) if (m.index <= p && p <= m.index + m[0].length) { const [, a, c, b, l] = m[0].match(/^(\$?)([A-Za-z]+)(\$?)(\d+)$/), k = (a ? 2 : 0) + (b ? 1 : 0), n = { 0: ["$", "$"], 3: ["", "$"], 1: ["$", ""], 2: ["", ""] }[k], x = n[0] + c + n[1] + l; ta.setRangeText(x, m.index, m.index + m[0].length, "end"); change(true); return true; }
+    return false;
+  }
+  /* toucher une cellule */
+  function met(a) { if (!ta.value) ta.value = "="; if (clic) ta.setSelectionRange(clic[0], clic[1]); else if (document.activeElement !== ta && ta.dataset.p === undefined) ta.setSelectionRange(ta.value.length, ta.value.length); const d = ta.selectionStart; insere(a); clic = [d, d + a.length]; change(false); }
+  const attend = () => { const v = ta.value.slice(0, clic ? clic[0] : ta.selectionStart).trimEnd(); return v[0] === "=" && /[=(;:+\-*\/&<>^]$/.test(v); };
+  ta.addEventListener("focus", () => ta.dataset.p = 1);
+  const cellDe = e => { const d = e.target.closest && e.target.closest("td"); return d && d.dataset.a; };
+  sc.addEventListener("mousedown", e => { const a = cellDe(e); if (!a) return; e.preventDefault(); if (o.libre && !(saisie && attend())) { valide(false); choisis(a); ta.focus({ preventScroll: true }); return; } if (cache.has(X.adr(a).join(","))) return; tire = a; met(a); if (document.activeElement !== ta && matchMedia("(hover:hover)").matches) ta.focus({ preventScroll: true }); });
+  sc.addEventListener("mouseover", e => { const a = cellDe(e); if (!tire || !a || !e.buttons) return; const [c1, l1] = X.adr(tire), [c2, l2] = X.adr(a); met(a === tire ? a : X.colL(Math.min(c1, c2)) + Math.min(l1, l2) + ":" + X.colL(Math.max(c1, c2)) + Math.max(l1, l2)); });
+  addEventListener("mouseup", () => tire = null);
+  /* touches rapides */
+  const K = ["=", "(", ")", ";", ":", '"', "$", "<", ">", "&", "*", "/"], keys = box.querySelector(".keys");
+  keys.innerHTML = K.map(k => `<button type="button" aria-label="Insérer ${esc(k)}">${esc(k)}</button>`).join("") + '<button type="button" aria-label="Effacer un caractère">⌫</button>';
+  keys.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") e.preventDefault(); });
+  keys.addEventListener("click", e => { const k = e.target.textContent; if (e.target.tagName !== "BUTTON") return; if (k === "$" && dollar()) return; if (k === "⌫") { const a = ta.selectionStart, b = ta.selectionEnd; if (a === b && a) ta.setSelectionRange(a - 1, a); insere(""); } else if (k === "=" && ta.value === "=" ) return; else insere(k); change(true); });
+  /* boutons */
+  const act = box.querySelector(".act"), bouton = (x, f, c) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn " + (c === undefined ? "s" : c); b.textContent = x; b.addEventListener("click", () => f(b)); act.append(b); return b; };
+  const dit = (x, ok) => { msg.className = "msg " + (ok ? "ok" : "ko"); msg.textContent = x; };
+  function go() {
+    if (o.libre) { valide(true); return; }
+    const src = ta.value.trim();
+    if (o.ex) {
+      const r = X.verifie(o.ex, src); res = r.val || null; dessine();
+      if (r.ok) { dit("Bravo, c'est juste ! ✓", true); o.onOk && o.onOk(); } else dit(r.faute || r.msg, false);
+      return;
+    }
+    try { res = X.calcule(o, src); dessine(); const e = res.find(X.isE); if (e) dit(e.e + " : " + (X.AIDE[e.e] || ""), false); else { msg.className = "msg"; msg.textContent = ""; } } catch (e) { if (!(e instanceof X.Faute)) throw e; res = null; dessine(); dit(e.message, false); }
+  }
+  if (o.libre) {
+    const sauve = () => lsS(KEY + "-atelier", JSON.stringify(t));
+    function choisis(a) { sel = a; const [c, l] = X.adr(a); nb.textContent = a; ta.value = (t[l - 1] && t[l - 1][c - 1]) || ""; saisie = false; clic = null; msg.className = "msg"; msg.textContent = ""; adj(); aide(); dessine(); }
+    function valide(suite) {
+      const [c, l] = X.adr(sel); if (saisie) {
+        const v = ta.value.trim(); if (v[0] === "=" && v.length > 1) { const u = X.copie(t); X.pose(u, c, l, v); try { new X.Feuille(u).calc(v); } catch (e) { if (!suite) return choisis(sel); dit(e instanceof X.Faute ? e.message : "Cette formule est trop compliquée.", false); return; } }
+        X.pose(t, c, l, v); sauve();
+      }
+      saisie = false; if (suite) choisis(X.colL(c) + Math.min(l + 1, 60)); else dessine();
+    }
+    var choisis_ = choisis, valide_ = valide;
+    bouton("Valider", go, "y"); let anc = null;
+    const v = bouton("Vider la feuille", () => { if (anc) { t = anc; anc = null; v.textContent = "Vider la feuille"; } else { anc = t; t = t.map(r => r.map(() => "")); v.textContent = "Annuler"; } sauve(); choisis("A1"); });
+    bouton("Copier pour Excel", b => { const f = t.map(r => [...r]); while (f.length > 1 && f[f.length - 1].every(x => !x)) f.pop(); copier(tsv(f), b); });
+  } else {
+    bouton(o.ex ? "Vérifier" : "Calculer", go, o.ex ? "" : "s");
+    if (o.ex && !o.examen) {
+      bouton("Indice", () => { dit(o.ex.indice || "Relis l'exemple de la leçon.", true); msg.className = "msg"; });
+      let n = 0; const s = bouton("Solution", () => { if (!n++) { s.textContent = "Sûr ? Essaie encore une fois…"; return; } s.textContent = "Solution"; msg.className = "msg"; msg.innerHTML = "Une solution possible : <code>" + esc(o.ex.sol) + "</code><br>Essaie de la retaper toi-même, pour la retenir."; });
+    }
+    if (!o.ex) bouton("Remettre l'exemple", () => { ta.value = o.f; change(true); go(); });
+    if (o.ex) bouton("Copier le tableau", b => copier(tsv(o.t, cache), b));
+  }
+  function choisis(a) { choisis_(a); } function valide(s) { valide_(s); }
+  aide(); if (o.demo) go(); else dessine(); if (o.libre) choisis("A1");
+  requestAnimationFrame(adj); return box;
+}
+/* ---------- pages ---------- */
+function accueil() {
+  const n = prochain(), fait = Object.keys(P.done).length;
+  let g = '<span class="h"></span><span class="h">Module</span>' + ["A", "B", "C", "D", "E", "F"].map(x => `<span class="h">${x}</span>`).join("");
+  C.forEach((m, i) => { g += `<span class="h">${i + 1}</span><span class="nm">${esc(m.titre)}</span>`; for (let l = 1; l <= 6; l++) { const ok = l > NL ? exOk(i + 1) : P.done[(i + 1) + "-" + l], now = n && n[0] === i + 1 && n[1] === l; g += `<a href="${lien(i + 1, l)}" class="${now ? "now" : ok ? "ok" : ""}" title="${esc(nomDe(i + 1, l))}" aria-label="${esc(nomDe(i + 1, l))}">${ok ? "✓" : l > NL ? "Ex." : l}</a>`; } });
+  const exa = Object.values(P.exams).filter(e => e.ok).length;
+  app.innerHTML = `<section class="hero band"><div class="w"><div><h1>Deviens un pro des formules Excel</h1><p>30 leçons courtes, de vrais exercices dans une vraie feuille, corrigés tout de suite. Tu avances à ton rythme, et tu peux commencer où tu veux.</p>${n ? `<a class="btn y" href="${lien(...n)}">${fait ? "Continuer" : "Commencer"} : ${esc(nomDe(...n))}</a>` : '<a class="btn y" href="#pense-bete">Tout est réussi, bravo !</a>'}</div>
+  <div class="map"><div class="fx mono"><b>${n ? "ABCDEF"[n[1] - 1] + n[0] : "A1"}</b><span>=${n ? 'APPRENDRE("' + esc(nomDe(...n)) + '")' : "BRAVO()"}</span></div><div class="gr">${g}</div></div></div></section>
+  <section class="band"><div class="w"><div class="stats"><div><b>${fait} / 30</b>leçons terminées</div><div><b>${Object.keys(P.exo).length}</b>exercices réussis</div><div><b>${exa} / 6</b>examens réussis</div><div><b>${serie()}</b>jours de suite</div></div></div></section>
+  <section class="band" style="background:var(--bg2)"><div class="w"><h2>Le programme</h2><p class="note" style="margin:8px 0 0">Tu connais déjà un module ? Passe directement son examen : avec 80 %, il est validé.</p><div class="mods">${C.map((m, i) => `<div><h3>${i + 1}. ${esc(m.titre)}</h3><p class="note" style="margin:4px 0 0">${esc(m.but)}</p><ol>${m.lecons.map((l, j) => `<li><a href="${lien(i + 1, j + 1)}"><b style="font-weight:500">${esc(l.titre)}</b>${P.done[(i + 1) + "-" + (j + 1)] ? '<span class="ok">Fait ✓</span>' : `<span>${l.min} min</span>`}</a></li>`).join("")}<li><a href="#examen-${i + 1}"><b>Examen</b>${P.exams[i + 1] ? `<span class="${exOk(i + 1) ? "ok" : ""}">${P.exams[i + 1].score} %</span>` : "<span>80 % pour valider</span>"}</a></li></ol></div>`).join("")}</div></div></section>`;
+}
+function page(m, l) {
+  const M = C[m - 1], exam = l > NL, D = exam ? M.examen : M.lecons[l - 1], id = m + "-" + l;
+  app.innerHTML = `<section class="band"><div class="w read les"><div class="note"><a href="#accueil">Accueil</a> · Module ${m}, ${esc(M.titre)}</div><h1>${esc(nomDe(m, l))}</h1><p class="note">${exam ? "Questions : 1 point. Exercices : 2 points. Il faut 80 %. Pas d'indice ni de solution." : (D.excel ? "À faire dans ton Excel, sur ordinateur" : D.exos.length + " exercices") + " · environ " + D.min + " min" + (P.done[id] ? " · déjà terminée ✓" : "")}</p><div id="co"></div><div id="fin"></div><div class="nav" id="nav"></div></div></section>`;
+  const co = $("#co"), fin = $("#fin"), add = h => co.insertAdjacentHTML("beforeend", h);
+  for (const [k, v, a, f, fm] of D.blocs || []) {
+    if (k === "p") add("<p>" + md(v) + "</p>"); else if (k === "h") add("<h3>" + md(v) + "</h3>");
+    else if (k === "liste") add("<ul>" + v.map(x => "<li>" + md(x) + "</li>").join("") + "</ul>"); else if (k === "pas") add('<ol class="pas">' + v.map(x => "<li>" + md(x) + "</li>").join("") + "</ol>");
+    else if (k === "astuce") add('<div class="tip"><b>Astuce.</b> ' + md(v) + "</div>");
+    else if (k === "feuille") co.append(feuille({ t: v, cible: a, f, fmt: fm, demo: true }));
+    else if (k === "copier" || k === "code") {
+      const b = el(`<div style="margin-bottom:18px">${k === "code" ? "<pre>" + esc(v) + "</pre>" : '<div class="xl"><div class="scroll"><table>' + v.map((r, i) => "<tr>" + r.map(c => `<td class="${i ? "" : "t1"}">${esc(c)}</td>`).join("") + "</tr>").join("") + "</table></div></div>"}<button type="button" class="btn s">${k === "code" ? "Copier le code" : "Copier le tableau pour Excel"}</button></div>`);
+      b.querySelector("button").addEventListener("click", e => copier(k === "code" ? v : tsv(v), e.target)); co.append(b);
+    }
+  }
+  const rep = {}, ok = {}; let quizFait = false, rendu = false;
+  const quiz = () => {
+    if (!D.quiz) return; add(`<h2 style="margin-top:44px">${exam ? "Les questions" : "Petit quiz"}</h2>`);
+    D.quiz.forEach((q, i) => { const w = el(`<div class="exo"><div class="num">Question ${i + 1}</div><div class="q">${md(q.q)}</div>${q.c.map((c, k) => `<button type="button" class="opt" data-k="${k}">${md(c)}</button>`).join("")}<div class="note"></div></div>`); q.el = w; w.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => { if (quizFait) return; w.querySelectorAll(".opt").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); rep[i] = +b.dataset.k; })); co.append(w); });
+    if (!exam) { const b = el('<div><button type="button" class="btn">Valider le quiz</button> <span class="note"></span></div>'); b.firstChild.addEventListener("click", () => { if (Object.keys(rep).length < D.quiz.length) { b.lastChild.textContent = "Réponds à toutes les questions d'abord."; return; } const s = corrige(); b.innerHTML = `<b>${s} / ${D.quiz.length}</b>. ${s === D.quiz.length ? "Parfait !" : "Relis les explications en dessous des questions."}`; bilan(); }); co.append(b); }
+  };
+  function corrige() { quizFait = true; let s = 0; D.quiz.forEach((q, i) => { q.el.querySelectorAll(".opt").forEach(b => { const k = +b.dataset.k; if (k === q.a) b.classList.add("right"); else if (k === rep[i]) b.classList.add("wrong"); }); if (rep[i] === q.a) s++; q.el.querySelector(".note").textContent = (rep[i] === q.a ? "✓ " : "✗ ") + q.pourquoi; }); return s; }
+  if (exam) quiz();
+  if (D.exos) {
+    add(`<h2 style="margin-top:44px">${exam ? "Les exercices" : "À toi de jouer"}</h2>`);
+    D.exos.forEach((ex, i) => { const e = id + "-" + (i + 1); ok[i] = !exam && !!P.exo[e]; const w = el(`<div class="exo"><div class="num"><span>Exercice ${i + 1}</span><span class="st">${ok[i] ? "Réussi ✓" : ""}</span></div><div class="q">${md(ex.q)}</div></div>`); w.append(feuille({ t: ex.t, cible: ex.cible, fmt: ex.fmt, ex, id: exam ? "" : e, examen: exam, onOk: () => { if (rendu) return; ok[i] = true; w.querySelector(".st").textContent = "Réussi ✓"; if (!exam) { P.exo[e] = 1; garde(); } bilan(); } })); co.append(w); });
+  }
+  if (!exam) quiz();
+  if (D.memo) add('<h2 style="margin-top:44px">À retenir</h2>' + D.memo.map(x => `<div class="mem"><span class="mono">${esc(x[0])}</span><span></span><span class="note">${esc(x[1])}</span></div>`).join(""));
+  const sv = l > NL ? (m < C.length ? [m + 1, 1] : null) : [m, l + 1];
+  const nEx = (D.exos || []).length, nOk = () => Object.values(ok).filter(Boolean).length;
+  function bilan() {
+    if (rendu) return;
+    if (exam) { fin.innerHTML = `<div class="fin"><b>Quand tu as fini :</b><p>${nOk()} exercice${nOk() > 1 ? "s" : ""} réussi${nOk() > 1 ? "s" : ""} sur ${nEx}</p><button type="button" class="btn">Rendre ma copie</button></div>`; const b = fin.querySelector("button"); let av = 0; b.addEventListener("click", () => { if (Object.keys(rep).length < D.quiz.length && !av++) { b.textContent = "Il reste des questions. Rendre quand même ?"; return; } note(); }); return; }
+    const r = nEx - nOk(), q = D.quiz && !quizFait && !P.done[id];
+    if (!r && !q) { if (!P.done[id]) { P.done[id] = jour(); garde(); } fin.innerHTML = `<div class="fin ok"><h2>Leçon terminée !</h2><a class="btn y" href="${lien(...sv)}">Suite : ${esc(nomDe(...sv))}</a></div>`; }
+    else fin.innerHTML = `<div class="fin"><b>Pour terminer la leçon :</b><p>${[r ? r + " exercice" + (r > 1 ? "s" : "") + " à réussir" : "", q ? "valider le quiz" : ""].filter(Boolean).join(" et ")}</p></div>`;
+  }
+  function note() {
+    rendu = true; const s = corrige(), p = Math.round((s + 2 * nOk()) / (D.quiz.length + 2 * nEx) * 100), g = p >= 80, a = P.exams[m];
+    if (!a || p > a.score) P.exams[m] = { score: p, ok: g || !!(a && a.ok) }; garde();
+    fin.innerHTML = `<div class="fin ${g ? "ok" : ""}"><div class="score">${p} %</div><p>${s} / ${D.quiz.length} aux questions, ${nOk()} / ${nEx} aux exercices.</p><p>${g ? (sv ? "Module validé, bravo !" : "Tu as terminé tout le programme. Bravo !") : "Il faut 80 %. Relis les corrections et repasse l'examen quand tu veux."}</p>${g ? `<a class="btn y" href="${sv ? lien(...sv) : "#accueil"}">${sv ? "Module suivant" : "Retour à l'accueil"}</a>` : '<button type="button" class="btn">Repasser l\'examen</button>'}</div>`;
+    const b = fin.querySelector("button"); if (b) b.addEventListener("click", () => { page(m, l); scrollTo(0, 0); });
+  }
+  const pv = l > 1 ? [m, l - 1] : m > 1 ? [m - 1, 6] : null;
+  $("#nav").innerHTML = (pv ? `<a class="btn s" href="${lien(...pv)}">← ${esc(nomDe(...pv))}</a>` : "<span></span>") + (sv ? `<a class="btn s" href="${lien(...sv)}">${esc(nomDe(...sv))} →</a>` : "");
+  bilan();
+}
+const plat = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function memo() {
+  app.innerHTML = `<section class="band"><div class="w read"><h1>Pense-bête</h1><p style="margin-top:12px">Toutes les formules du cours. Copie celle qu'il te faut, colle-la dans Excel et change les cellules.</p><input class="ch" id="cherche-memo" type="search" placeholder="Chercher : doublon, date, stock…" aria-label="Chercher une formule"><div id="lm"></div></div></section>`;
+  const lm = $("#lm"), f = () => {
+    const q = plat($("#cherche-memo").value.trim()); let h = "";
+    C.forEach((m, i) => { const L = m.lecons.flatMap((l, j) => l.memo.map(x => [...x, l.titre, i + 1, j + 1])).filter(x => !q || q.split(/\s+/).every(w => plat(x.join(" ")).includes(w))); if (L.length) h += `<h3 style="margin:32px 0 4px">${esc(m.titre)}</h3>` + L.map(x => `<div class="mem"><span class="mono">${esc(x[0])}</span>${x[0][0] === "=" && !x[0].includes("…") ? `<button type="button" class="btn s" data-c="${esc(x[0])}">Copier</button>` : "<span></span>"}<span class="note">${esc(x[1])} · <a href="${lien(x[3], x[4])}">voir la leçon</a></span></div>`).join(""); });
+    lm.innerHTML = h || '<p style="margin-top:24px">Rien trouvé. Essaie un autre mot, par exemple « compter » ou « date ».</p>';
+  };
+  $("#cherche-memo").addEventListener("input", f); lm.addEventListener("click", e => { if (e.target.dataset.c) copier(e.target.dataset.c, e.target); }); f();
+}
+function atelier() {
+  let t = null; try { t = JSON.parse(lsG(KEY + "-atelier") || "null"); } catch (e) {}
+  if (!Array.isArray(t)) { t = X.table("Pièce|Stock|Mini|Action||||\nVis|40|50|=SI(B2<=C2;\"À commander\";\"OK\")||||\nCarter|12|6|=SI(B3<=C3;\"À commander\";\"OK\")||||\nJoint|0|20|=SI(B4<=C4;\"À commander\";\"OK\")||||\nTotal|=SOMME(B2:B4)||||||"); while (t.length < 14) t.push(Array(8).fill("")); }
+  app.innerHTML = '<section class="band"><div class="w"><h1>Atelier libre</h1><p style="margin-top:12px;max-width:70ch">Ta feuille à toi, pour tester une formule sans risque. Elle reste enregistrée sur cet appareil. Le tableau de départ est un exemple.</p><div id="at"></div></div></section>';
+  $("#at").append(feuille({ t, libre: true }));
+}
+function route() {
+  const h = location.hash.slice(1); let m;
+  if ((m = h.match(/^cours-([1-6])-([1-5])$/))) page(+m[1], +m[2]); else if ((m = h.match(/^examen-([1-6])$/))) page(+m[1], 6);
+  else if (h === "pense-bete") memo(); else if (h === "atelier") atelier(); else accueil();
+  document.querySelectorAll("header [data-n]").forEach(a => a.classList.toggle("on", a.dataset.n === h));
+}
+addEventListener("hashchange", () => { route(); scrollTo(0, 0); }); route();
+}
+</script>
+</body>
+</html>
