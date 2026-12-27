@@ -9,4 +9,4 @@ Pour l'ouvrir : télécharger le dossier et double-cliquer sur `index.html`. Il 
 - `cours1.js` : modules 1 à 3
 - `cours2.js` : modules 4 à 6
 
-Hors de Claude, la progression est gardée dans le navigateur, sur chaque appareil.
+Hors de Claude, on se connecte avec Google pour retrouver sa progression partout. Elle est rangée dans le projet Firebase `planning-16c4b`, document `users/{uid}/donnees/excel`. Sans connexion, elle reste dans le navigateur.

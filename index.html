@@ -55,6 +55,7 @@ header a.on{box-shadow:inset 0 -3px var(--y)}
 .gr a.ok{background:var(--okb);color:var(--gt);font-weight:700}
 .gr a.now{outline:3px solid var(--gt);outline-offset:-3px;background:var(--y);color:#1d2a10;font-weight:700}
 .stats{display:flex;flex-wrap:wrap;gap:8px 40px}.stats b{font:800 34px/1.1 "Red Hat Display",system-ui;display:block}
+#compte{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-top:28px;padding:18px 20px;border-radius:10px;background:var(--bg2)}
 .mods{display:grid;gap:34px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:24px}
 .mods ol{list-style:none;margin:10px 0 0;padding:0;border-top:2px solid var(--g)}
 .mods li a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:6px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
@@ -129,6 +130,50 @@ async function pousse() {
     $("#sync").textContent = "Ta progression est enregistrée dans ton compte : tu la retrouves sur tous tes appareils.";
     if (JSON.stringify(P) !== avant && /^#?(accueil)?$/.test(location.hash)) route(); if (Object.keys(P.exo).length) pousse();
   } catch (e) {}
+})();
+/* ---------- connexion Google (hors de Claude) : même base Firebase que le planning, document séparé ---------- */
+const DEHORS = !(window.claude && claude.use), FB = {
+  apiKey:"AIzaSyDaQ-OLaSzdi7DXds0E5GmT-Mjc2EefI98",
+  authDomain:"planning-16c4b.firebaseapp.com",
+  projectId:"planning-16c4b",
+  storageBucket:"planning-16c4b.firebasestorage.app",
+  messagingSenderId:"52302503479",
+  appId:"1:52302503479:web:f5a152674156bc641ca9b2"
+};
+let auth = null, compte = null, etatG = "charge", msgG = "";
+const surAccueil = () => /^#?(accueil)?$/.test(location.hash);
+function panneau() {
+  const z = $("#compte"); if (!z) return;
+  z.innerHTML = compte ? '<div><b>Connecté : <span id="gm"></span></b><p class="note" id="gi" style="margin:4px 0 0"></p></div><button type="button" class="btn s" id="gx">Se déconnecter</button>'
+    : '<div><b>Continue sur tous tes appareils</b><p class="note" id="gi" style="margin:4px 0 0"></p></div><button type="button" class="btn" id="gc">Se connecter avec Google</button>';
+  if (compte) { $("#gm").textContent = compte.email || compte.displayName || "Google"; $("#gx").addEventListener("click", sortir); }
+  else { $("#gc").disabled = etatG === "charge"; $("#gc").addEventListener("click", entrer); }
+  $("#gi").textContent = msgG || (compte ? "Ta progression est enregistrée en ligne." : "Au travail, à la maison ou sur ton téléphone : ta progression te suit.");
+}
+const dis = x => { msgG = x; panneau(); };
+const erreurG = e => { const c = String(e && e.code || ""); return /popup-closed|cancelled-popup/.test(c) ? "" : /popup-blocked/.test(c) ? "Ton navigateur a bloqué la fenêtre Google. Autorise les fenêtres pour ce site, puis réessaie." : /unauthorized-domain|requests-from-referer|api-key/.test(c + (e && e.message || "")) ? "L'adresse de ce site n'est pas encore autorisée dans Firebase." : /permission-denied/.test(c) ? "Accès refusé. Déconnecte-toi, puis reconnecte-toi." : "Connexion impossible pour l'instant. Vérifie internet, ou si le réseau bloque Google."; };
+function entrer() { if (!auth) { dis("Le service Google n'a pas pu se charger. Le réseau le bloque peut-être. Recharge la page pour réessayer."); return; } const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); auth.signInWithPopup(p).catch(e => dis(erreurG(e))); }
+async function sortir() {
+  clearTimeout(tm);
+  try { await ref.set(P); } catch (e) { dis("Ta progression n'a pas pu être envoyée. Réessaie quand internet marche, pour ne rien perdre."); return; }
+  ref = null; P = { done: {}, exo: {}, exams: {}, actifs: [] };
+  try { Object.keys(localStorage).filter(k => k === KEY || k.startsWith(KEY + "-")).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  await auth.signOut(); msgG = ""; $("#sync").textContent = "Tu es déconnecté. Ta progression reste enregistrée en ligne."; route();
+}
+if (DEHORS) (async () => {
+  const charge = u => new Promise((ok, ko) => { const x = document.createElement("script"); x.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-" + u + "-compat.js"; x.onload = ok; x.onerror = ko; document.head.append(x); });
+  try { await charge("app"); await charge("auth"); await charge("firestore"); firebase.initializeApp(FB); auth = firebase.auth(); } catch (e) { etatG = "non"; panneau(); return; }
+  etatG = "ok"; const db = firebase.firestore();
+  auth.onAuthStateChanged(async u => {
+    compte = u; ref = null; if (!u) { panneau(); return; }
+    const doc = db.collection("users").doc(u.uid).collection("donnees").doc("excel"), avant = JSON.stringify(P);
+    /* lit, fusionne, puis écrit : deux appareils ne s'effacent jamais */
+    ref = { set: () => db.runTransaction(async t => { const d = await t.get(doc); if (compte !== u) return; if (d.exists) fusion(d.data()); t.set(doc, JSON.parse(JSON.stringify(P))); }) };
+    const sync = async () => { if (compte !== u || !ref) return; try { await ref.set(P); lsS(KEY, JSON.stringify(P)); msgG = ""; $("#sync").textContent = "Ta progression est enregistrée en ligne : tu la retrouves sur tous tes appareils."; } catch (e) { msgG = erreurG(e); } if (surAccueil()) route(); else panneau(); };
+    dis("Je récupère ta progression…"); await sync();
+    addEventListener("online", sync); let der = Date.now(); addEventListener("focus", () => { if (Date.now() - der > 20000) { der = Date.now(); sync(); } });
+  });
+  panneau();
 })();
 function serie() { const s = new Set(P.actifs), d = new Date(); let n = 0; if (!s.has(jour(d))) d.setDate(d.getDate() - 1); while (s.has(jour(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
 const exOk = m => P.exams[m] && P.exams[m].ok;
@@ -248,7 +293,7 @@ function accueil() {
   const exa = Object.values(P.exams).filter(e => e.ok).length;
   app.innerHTML = `<section class="hero band"><div class="w"><div><h1>Deviens un pro des formules Excel</h1><p>30 leçons courtes, de vrais exercices dans une vraie feuille, corrigés tout de suite. Tu avances à ton rythme, et tu peux commencer où tu veux.</p>${n ? `<a class="btn y" href="${lien(...n)}">${fait ? "Continuer" : "Commencer"} : ${esc(nomDe(...n))}</a>` : '<a class="btn y" href="#pense-bete">Tout est réussi, bravo !</a>'}</div>
   <div class="map"><div class="fx mono"><b>${n ? "ABCDEF"[n[1] - 1] + n[0] : "A1"}</b><span>=${n ? 'APPRENDRE("' + esc(nomDe(...n)) + '")' : "BRAVO()"}</span></div><div class="gr">${g}</div></div></div></section>
-  <section class="band"><div class="w"><div class="stats"><div><b>${fait} / 30</b>leçons terminées</div><div><b>${Object.keys(P.exo).length}</b>exercices réussis</div><div><b>${exa} / 6</b>examens réussis</div><div><b>${serie()}</b>jours de suite</div></div></div></section>
+  <section class="band"><div class="w"><div class="stats"><div><b>${fait} / 30</b>leçons terminées</div><div><b>${Object.keys(P.exo).length}</b>exercices réussis</div><div><b>${exa} / 6</b>examens réussis</div><div><b>${serie()}</b>jours de suite</div></div>${DEHORS ? '<div id="compte"></div>' : ""}</div></section>
   <section class="band" style="background:var(--bg2)"><div class="w"><h2>Le programme</h2><p class="note" style="margin:8px 0 0">Tu connais déjà un module ? Passe directement son examen : avec 80 %, il est validé.</p><div class="mods">${C.map((m, i) => `<div><h3>${i + 1}. ${esc(m.titre)}</h3><p class="note" style="margin:4px 0 0">${esc(m.but)}</p><ol>${m.lecons.map((l, j) => `<li><a href="${lien(i + 1, j + 1)}"><b style="font-weight:500">${esc(l.titre)}</b>${P.done[(i + 1) + "-" + (j + 1)] ? '<span class="ok">Fait ✓</span>' : `<span>${l.min} min</span>`}</a></li>`).join("")}<li><a href="#examen-${i + 1}"><b>Examen</b>${P.exams[i + 1] ? `<span class="${exOk(i + 1) ? "ok" : ""}">${P.exams[i + 1].score} %</span>` : "<span>80 % pour valider</span>"}</a></li></ol></div>`).join("")}</div></div></section>`;
 }
 function page(m, l) {
@@ -318,6 +363,7 @@ function route() {
   const h = location.hash.slice(1); let m;
   if ((m = h.match(/^cours-([1-6])-([1-5])$/))) page(+m[1], +m[2]); else if ((m = h.match(/^examen-([1-6])$/))) page(+m[1], 6);
   else if (h === "pense-bete") memo(); else if (h === "atelier") atelier(); else accueil();
+  panneau();
   document.querySelectorAll("header [data-n]").forEach(a => a.classList.toggle("on", a.dataset.n === h));
 }
 addEventListener("hashchange", () => { route(); scrollTo(0, 0); }); route();
